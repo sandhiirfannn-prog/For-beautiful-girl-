@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Mahi - The Most Beautiful Soul ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #ffeef8 0%, #e8d5f1 50%, #fff3e6 100%);
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Floating Flowers & Hearts */
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .flower, .heart {
+            position: absolute;
+            opacity: 0.7;
+            animation: float 20s infinite linear;
+        }
+
+        .flower:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .flower:nth-child(2) { top: 20%; right: 15%; animation-delay: 5s; }
+        .flower:nth-child(3) { bottom: 20%; left: 20%; animation-delay: 10s; }
+        .heart:nth-child(4) { top: 60%; right: 25%; animation-delay: 2s; }
+        .heart:nth-child(5) { bottom: 40%; left: 10%; animation-delay: 8s; }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        /* Sparkles */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #ffd700;
+            border-radius: 50%;
+            animation: sparkle 2s infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { transform: scale(0) rotate(0deg); opacity: 0; }
+            50% { transform: scale(1) rotate(180deg); opacity: 1; }
+        }
+
+        /* Page Container */
+        .page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Title Styles */
+        .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            color: #d896ff;
+            text-shadow: 0 0 20px rgba(216, 150, 255, 0.5);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* Content */
+        .content {
+            max-width: 800px;
+            text-align: center;
+            line-height: 1.8;
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            color: #5a4a77;
+            padding: 0 20px;
+        }
+
+        .compliments {
+            display: grid;
+            gap: 15px;
+            margin-top: 40px;
+            font-style: italic;
+        }
+
+        .compliment {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .compliment:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .compliment::before {
+            content: '💖';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 2rem;
+            animation: heartBeat 2s infinite;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Button */
+        .enter-btn {
+            background: linear-gradient(45deg, #ff9a9e, #fecfef, #fecfef, #ff9a9e);
+            color: #fff;
+            border: none;
+            padding: 20px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 40px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 10px 30px rgba(255, 154, 158, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .enter-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(255, 154, 158, 0.6);
+        }
+
+        .enter-btn:active {
+            transform: translateY(-2px);
+        }
+
+        /* Navigation Dots */
+        .nav-dots {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(216, 150, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: #d896ff;
+            transform: scale(1.5);
+            box-shadow: 0 0 10px #d896ff;
+        }
+
+        /* Falling Petals - Page 3 */
+        .falling-petals {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .petal {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, #ffb3d9, #ff8fab);
+            border-radius: 50% 0 50% 0;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-dots {
+                right: 20px;
+            }
+            
+            .title {
+                margin-bottom: 15px;
+            }
+        }
+
+        /* Page Transitions */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: flex;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Elements -->
+    <div class="floating-elements">
+        <div class="flower" style="width: 40px; height: 40px; background: radial-gradient(circle, #ff9a9e, #fecfef); border-radius: 50% 0 50% 0; transform: rotate(45deg);"></div>
+        <div class="flower" style="width: 35px; height: 35px; background: radial-gradient(circle, #a8e6cf, #dcedc1); border-radius: 50% 0 50% 0; transform: rotate(-45deg);"></div>
+        <div class="heart" style="width: 30px; height: 30px; background: #ff6b9d; transform: rotate(-45deg); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);"></div>
+        <div class="heart" style="width: 25px; height: 25px; background: #ffd93d; transform: rotate(-45deg); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);"></div>
+        <div class="heart" style="width: 35px; height: 35px; background: #ff9ff3; transform: rotate(-45deg); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);"></div>
+    </div>
+
+    <!-- Navigation Dots -->
+    <div class="nav-dots">
+        <div class="dot active" onclick="showPage(0)"></div>
+        <div class="dot" onclick="showPage(1)"></div>
+        <div class="dot" onclick="showPage(2)"></div>
+    </div>
+
+    <!-- Page 1: Home -->
+    <div class="page active" id="page1">
+        <div class="page-content">
+            <h1 class="title">For the Most Beautiful Soul – Mahi</h1>
+            <p class="content">
+                Some people are special, but you are something even more. 
+                You are not just beautiful, you are happiness and a whole world in yourself. ✨
+            </p>
+            <button class="enter-btn" onclick="showPage(1)">Enter Her World</button>
+        </div>
+    </div>
+
+    <!-- Page 2: Her Beauty -->
+    <div class="page" id="page2">
+        <div class="page-content">
+            <h1 class="title">The Kind of Beauty That Feels Like Magic</h1>
+            <div class="compliments">
+                <div class="compliment">Mahi, tum sirf beautiful nahi ho, tum ek feeling ho jo dil ko sukoon deti hai. 🌸</div>
+                <div class="compliment">Tumhari smile itni pyari hai ki har tension khatam ho jaati hai. 😊</div>
+                <div class="compliment">Tumhari eyes mein ek alag hi chamak hai, jaise poora universe waha basa ho. ✨</div>
+                <div class="compliment">Tumhari presence itni calm hai jaise thandi hawa ka jhonka. 🌬️</div>
+                <div class="compliment">Flowers bhi tumhare saamne simple lagte hai. 🌺</div>
+                <div class="compliment">Tum andar se itni achhi ho ki woh beauty bahar dikhti hai. 💖</div>
+                <div class="compliment">Tumhari kindness hi tumhari sabse badi beauty hai. 🌟</div>
+                <div class="compliment">Tum jaisi ho bilkul perfect ho. 👼</div>
+                <div class="compliment">Agar beauty define karni ho toh Mahi ka naam kaafi hai. 💎</div>
+                <div class="compliment">Tumhari hasi duniya ki sabse pyari sound hai. 🎵</div>
+            </div>
+            <button class="enter-btn" onclick="showPage(2)" style="margin-top: 30px;">Read My Message</button>
+        </div>
+    </div>
+
+    <!-- Page 3: Message -->
+    <div class="page" id="page3">
+        <div class="page-content" style="position: relative;">
+            <div class="falling-petals" id="fallingPetals"></div>
+            <h1 class="title">A Message From My Heart</h1>
+            <div class="content" style="background: rgba(255,255,255,0.9); padding: 40px; border-radius: 30px; backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.5); max-width: 700px; font-size: 1.3rem; font-weight: 500;">
+                <p>Mahi, tu sirf meri best friend nahi hai. Tu meri happiness hai. Tere hone se life aur beautiful lagti hai. Main lucky hoon ki tu meri life mein hai. Tu hamesha aise hi rehna, kyunki tu already perfect hai. 💕</p>
+                <p style="margin-top: 30px; font-size: 1.5rem; color: #d896ff; font-family: 'Dancing Script', cursive;">
+                    You are truly one of a kind ✨
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentPage = 0;
+
+        function showPage(pageIndex) {
+            document.querySelectorAll('.page').forEach((page, index) => {
+                page.classList.toggle('active', index === pageIndex);
+                if (index === pageIndex) {
+                    currentPage = pageIndex;
+                    updateDots();
+                    if (pageIndex === 2) startFallingPetals();
+                }
+            });
+        }
+
+        function updateDots() {
+            document.querySelectorAll('.dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentPage);
+            });
+        }
+
+        // Sparkles Animation
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.top = Math.random() * 100 + '%';
+            sparkle.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(sparkle);
+
+            setTimeout(() => {
+                sparkle.remove();
+            }, 2000);
+        }
+
+        // Falling Petals
+        function startFallingPetals() {
+            const container = document.getElementById('fallingPetals');
+            setInterval(() => {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.style.left = Math.random() * 100 + '%';
+                petal.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                petal.style.animationDelay = Math.random() * 2 + 's';
+                container.appendChild(petal);
+
+                setTimeout(() => {
+                    petal.remove();
+                }, 10000);
+            }, 300);
+        }
+
+        // Initialize
+        setInterval(createSparkle, 500);
+        updateDots();
+    </script>
+</body>
+</html>
